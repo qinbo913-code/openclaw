@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1770374361221
+    },
+    "remindme": {
+      "version": "1.2.2",
+      "installedAt": 1770654667990
+    },
+    "todo-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1770655348001
+    }
+  }
+}

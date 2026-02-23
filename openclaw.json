@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.3-1",
+    "lastTouchedAt": "2026-02-09T16:21:08.452Z"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "wenwen": {
+        "baseUrl": "https://code.wenwen-ai.com/v1",
+        "apiKey": "sk-6RyydCKCE0KAWFvqhESbv4Ld5MfyGNInTfzsmTXimqdZuFRH",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "claude-sonnet-4-5-20250929-thinking",
+            "name": "Claude-3.5-Sonnet-Thinking",
+            "reasoning": false,
+            "input": [ "text" ],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "moonshot": {
+        "baseUrl": "https://api.moonshot.cn/v1",
+        "apiKey": "sk-xs9ISXl5xQrvjbL5ZcpjrrUNA7iEp0rnHJwvz6gAsqJ4bJ4I",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "kimi-k2.5",
+            "name": "Kimi K2.5",
+            "reasoning": false,
+            "input": [ "text" ],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "moonshot/kimi-k2.5"
+      },
+      "workspace": "/root/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "userTimezone": "Asia/Shanghai",
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+"channels": {
+      "feishu": {
+        "enabled": false
+      },
+      "telegram": {
+        "enabled": true,
+        "token": "7831226167:AAHDSeKG0piATuuth4eeyXgZSZnuXYNrBQ0",
+        "groupPolicy": "mentions"
+      }
+    },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "controlUi": {
+      "allowInsecureAuth": false
+    },
+    "auth": {
+      "mode": "token",
+      "token": "6f35b72ac2385a579f68746c4ac3dffc49798a908054275d"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "plugins": {
+    "allow": [ "feishu", "qqbot", "ddingtalk", "wecom" ],
+    "entries": {
+      "feishu": { "enabled": false },
+      "qqbot": { "enabled": true },
+      "ddingtalk": { "enabled": true },
+      "wecom": { "enabled": true }
+    },
+    "installs": {
+      "qqbot": {
+        "source": "npm",
+        "spec": "https://github.com/sliverp/qqbot.git",
+        "installPath": "/root/.openclaw/extensions/qqbot",
+        "version": "1.4.2",
+        "installedAt": "2026-02-06T10:38:24.414Z"
+      },
+      "ddingtalk": {
+        "source": "npm",
+        "spec": "https://github.com/largezhou/openclaw-dingtalk.git",
+        "installPath": "/root/.openclaw/extensions/ddingtalk",
+        "version": "1.1.0",
+        "installedAt": "2026-02-06T10:38:47.056Z"
+      },
+      "wecom": {
+        "source": "npm",
+        "spec": "https://github.com/xl370869-art/wecom.git",
+        "installPath": "/root/.openclaw/extensions/wecom",
+        "version": "2026.2.5",
+        "installedAt": "2026-02-06T10:39:17.377Z"
+      }
+    }
+  }
+}
